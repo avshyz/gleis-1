@@ -274,7 +274,7 @@ export function buildStationBuilding() {
   // clock in the centre gable
   for (const s of [-1, 1]) {
     solid.push(tint(place(cyl(1.02, 1.02, 0.1, 16), bx, y + h + 1.2, bz + s * (d / 2 + 0.66), Math.PI / 2, 0, 0), 0x2b2f38, 0.04, rng));
-    glow.push(tint(place(cyl(0.88, 0.88, 0.12, 16), bx, y + h + 1.2, bz + s * (d / 2 + 0.72), Math.PI / 2, 0, 0), 0xd8c9a4, 0.03, rng));
+    glow.push(tint(place(cyl(0.88, 0.88, 0.12, 16), bx, y + h + 1.2, bz + s * (d / 2 + 0.72), Math.PI / 2, 0, 0), 0xa8977a, 0.03, rng));
     // Hands set to 07:36, which is the moment the whole page counts down to. A clock in
     // frame that reads some other time is the one detail a viewer will actually check.
     // Minute hand: 36/60 of a turn. Hour hand: (7 + 36/60)/12 of a turn.
