@@ -45,8 +45,8 @@ const TIER = {
   // lamps are the only warm light in the scene, so there are more of them and each is weaker
   dpr: ratioFor(innerWidth, innerHeight),
   shadow: LOW ? 1024 : (MOBILE ? 1536 : 2048),
-  people: LOW ? 120 : (MOBILE ? 170 : 240),
-  townFolk: LOW ? 14 : (MOBILE ? 22 : 36),
+  people: LOW ? 44 : (MOBILE ? 62 : 86),
+  townFolk: LOW ? 6 : (MOBILE ? 10 : 18),
   cars: LOW ? 8 : (MOBILE ? 12 : 18),
   steam: LOW ? 150 : (MOBILE ? 230 : 340),
   lamps: LOW ? 4 : (MOBILE ? 7 : 11),
@@ -223,11 +223,11 @@ progress();
 
 // ---------------------------------------------------------------- lights
 const hemi = new HemisphereLight(
-  new Color(0x7e97bd).convertSRGBToLinear(),
-  new Color(0x47566b).convertSRGBToLinear(), 0.95);
+  new Color(0x92a9ca).convertSRGBToLinear(),
+  new Color(0x5a6a82).convertSRGBToLinear(), 1.55);
 scene.add(hemi);
 
-const key = new DirectionalLight(0xcdd8ea, 3.0);
+const key = new DirectionalLight(0xd4dcea, 3.4);
 key.position.set(-260, 150, -90);
 key.castShadow = true;
 key.shadow.mapSize.set(TIER.shadow, TIER.shadow);
@@ -246,7 +246,7 @@ key.target = keyTarget;
 scene.add(key);
 
 // a cold bounce from the snow, opposite the key, so shadow sides are not dead
-const fill = new DirectionalLight(0x7592c4, 0.46);
+const fill = new DirectionalLight(0x87a2cc, 0.7);
 fill.position.set(170, 70, 190);
 scene.add(fill);
 
@@ -258,21 +258,21 @@ const chosen = allLamps
   .filter((_, i, arr) => i % Math.max(1, Math.round(arr.length / TIER.lamps)) === 0)
   .slice(0, TIER.lamps);
 for (const { l } of chosen) {
-  const p = new PointLight(new Color(0xffd3a0).convertSRGBToLinear(), 11, 24, 1.6);
+  const p = new PointLight(new Color(0xffd3a0).convertSRGBToLinear(), 8.5, 24, 1.6);
   p.position.copy(bendPoint(l[0], l[1], l[2], new Vector3()));
   scene.add(p);
   lampLights.push(p);
 }
 // the canopy is a dark lid over the platform unless it is lit from underneath
 for (const lx of [-18, -8, 2, 9]) {
-  const u = new PointLight(new Color(0xffc98a).convertSRGBToLinear(), 8, 18, 1.6);
+  const u = new PointLight(new Color(0xffc98a).convertSRGBToLinear(), 6, 18, 1.6);
   u.position.copy(bendPoint(lx, WORLD.platTop + 4.0, (WORLD.platZ0 + 3.3 + WORLD.platZ1 + 0.4) / 2 - 0.6, new Vector3()));
   scene.add(u);
   lampLights.push(u);
 }
 // the booking hall throws light out of both doorways
 for (const sgn of [-1, 1]) {
-  const d = new PointLight(new Color(0xffb878).convertSRGBToLinear(), 9, 22, 1.7);
+  const d = new PointLight(new Color(0xffb878).convertSRGBToLinear(), 7, 20, 1.7);
   d.position.copy(bendPoint(station.bx, 2.4, station.bz + sgn * (station.d / 2 + 1.6), new Vector3()));
   scene.add(d);
   lampLights.push(d);
@@ -299,10 +299,10 @@ postfx.params.dofIterations = TIER.dofIter;
 postfx.params.dofRadius = 2.6;
 postfx.params.bloom = MOBILE ? 0.4 : 0.46;
 postfx.params.grain = 0.015;
-postfx.params.vignette = 0.42;
+postfx.params.vignette = 0.34;
 postfx.params.sat = 1.14;
 postfx.params.warm = 1.0;
-postfx.params.exposure = 1.48;
+postfx.params.exposure = 1.46;
 sizePost();
 
 // ---------------------------------------------------------------- camera rig

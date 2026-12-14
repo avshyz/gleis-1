@@ -366,7 +366,7 @@ export function buildTrain(mats, nCoaches = 3) {
 
   // --- coaches --------------------------------------------------------------
   const doorLightMat = new MeshBasicMaterial({ vertexColors: true, toneMapped: false });
-  doorLightMat.color.setScalar(0.6);
+  doorLightMat.color.setScalar(0.46);
   const spillMat = new MeshBasicMaterial({
     vertexColors: true, toneMapped: false, transparent: true, opacity: 0,
     depthWrite: false, blending: AdditiveBlending,

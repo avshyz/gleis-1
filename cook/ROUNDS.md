@@ -23,7 +23,8 @@ Made without asking, one line each.
 
 Exact words. Close an item only when a still or clip proves it.
 - 11:50 "It should be more zoomed in, we should see more details of the passangers" | round 05 | done, proof: cook/stills/r05/S02-crowd.png
-- 14:00 "It should be more colorful briht lively, more details on people the whole city is not interesting just the Gleis and the people" | round 06 | open
+- 14:00 "It should be more colorful briht lively, more details on people the whole city is not interesting just the Gleis and the people" | round 06 | done, proof: cook/stills/r06/S04-board.png
+- 17:40 "Dude it looks like shit / Instead of so many people with zero character have less speople that have more personality" + picked "Brightness + crowd legibility" | round 09 | open
 - 09:1x "you may push, the no push instruction is outdated" | round 03 | done, logged in BRIEF.md
 
 ---
@@ -351,3 +352,41 @@ Verified on the live URL, not just locally:
 
 Stop check: time floor reached (8h30m) | published and verified live | stills not formally
 approved by the user, who instead steered twice mid-run and whose notes were both acted on.
+
+---
+
+## Round 09
+
+Focus: the user, bluntly — "Dude it looks like shit. Instead of so many people with zero
+character have less speople that have more personality" — plus the brightness option they
+picked. Both are the same note: the crowd was the problem.
+
+- **The crowd was rebuilt as a cast.** It was 240 copies of one rig, varied only by colour
+  and width, which at this camera distance is wallpaper. It is now ~86 characters, each
+  assembled from a choice of six body silhouettes (long overcoat, short jacket, padded
+  puffer, loden cloak, railway uniform, child), eight hats (beanie with a pompom, earflap,
+  wide brim, flat cap, bowler, hood, Santa hat, peaked cap) and one of ten props — a case,
+  a stack of parcels, a Christmas tree over the shoulder, skis, a newspaper, an accordion,
+  a pram, a dog on four legs, a broom, a shopping bag.
+- **Each character holds a pose of its own** for the whole scene, so you can recognise the
+  same person frame to frame: peering down the line, checking a watch, arms folded against
+  the cold, leaning, crouched with a child, mid-conversation, reading, carrying, pacing,
+  strolling, pushing a pram, walking a dog, sweeping. Plus two staff in uniform and peaked
+  caps — one walking the platform with a lit lantern, one sweeping.
+- **They arrive in company.** The layout is scenes, not a scatter: rings of three or four
+  turned in on each other, pairs facing, families with children beside them, and solitary
+  figures, with real gaps between the groups.
+- Still fully instanced — one InstancedMesh per part variant, capacities worked out after
+  the cast is cast. 86 characters cost ~40 draw calls and FEWER triangles than the 240
+  lozenges did (654k against 854k).
+- **The cast was then concentrated** over the stretch the train actually stops at. Spread
+  over all 96 m of platform, 86 people read as an empty station.
+- **Brightness**, which the measurement said had not landed: lit-surface gain 0.62 -> 0.68,
+  hemisphere 0.95 -> 1.55 and bluer, exposure 1.48 -> 1.46 with the vignette pulled back.
+  The first attempt raised the warm practicals too and flooded the frame orange; the lift
+  belongs in the cool ambient, with the lamps left where they were.
+- The glazed canopy was shortened again (16 m), because it was smearing half the cast behind
+  reflections in exactly the frames where the crowd is the subject.
+
+Measured: 95 draw calls waiting / ~245 with the train in; 654-696k triangles.
+Stills: `cook/stills/r09/` | Sheet: `cook/compare/r09/sheet.jpg`

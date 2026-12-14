@@ -127,7 +127,7 @@ export function buildGround(lamps = []) {
     for (const L of lamps) {
       const d2 = (x - L[0]) * (x - L[0]) + (z - L[2]) * (z - L[2]);
       if (d2 < 121) {
-        const t = Math.pow(1 - Math.sqrt(d2) / 11, 1.6) * 0.46;
+        const t = Math.pow(1 - Math.sqrt(d2) / 11, 1.9) * 0.34;
         cr = lerp(cr, warm.r, t); cg = lerp(cg, warm.g, t); cb = lerp(cb, warm.b * 0.82, t);
       }
     }

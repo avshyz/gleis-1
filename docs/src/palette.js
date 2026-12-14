@@ -33,7 +33,7 @@ export const PAL = {
   churchStone: 0xb6b2a6,
 
   // station
-  stationWall: 0xb8ae9c,
+  stationWall: 0xa8a294,
   stationRoof: 0x343c4c,
   platform:    0x8b8376,
   canopyIron:  0x7e4a3e,   // York's canopy maroon, a lighter sibling of the loco crimson
@@ -56,7 +56,7 @@ export const PAL = {
   coachBody:   0x8a2a26,
   coachCream:  0xf0e3c6,
   coachRoof:   0x565d69,
-  glassLit:    0xbf8d52,
+  glassLit:    0xb08049,
   steam:       0xdfe7f2,
   smoke:       0x4a5162,
   headlamp:    0xfff0c8,

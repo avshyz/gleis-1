@@ -348,7 +348,7 @@ export function buildStationBuilding() {
   // platform canopy: iron columns carrying open lattice trusses, the signature
   // railway-station read. Ironwork takes the station maroon so it rhymes with the engine.
   const cz = (W.platZ0 + 3.3 + W.platZ1 + 0.4) / 2;
-  const cx0 = -19, cx1 = 5;
+  const cx0 = -17, cx1 = -1;
   // the canopy stops short of the platform edge, so the queue and the doors stay
   // open to the camera from above
   const spanZ0 = W.platZ0 + 3.3, spanZ1 = W.platZ1 + 0.4;

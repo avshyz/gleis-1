@@ -143,7 +143,7 @@ export function merge(list, name = '') {
 // Lit surfaces and emissive surfaces need separate exposures. Snow before sunrise is a mid
 // blue-grey, not white; pulling every lit material down by this factor while leaving the
 // lamps and the windows alone is what makes the lights the brightest thing in the frame.
-export const LIT_GAIN = 0.62;
+export const LIT_GAIN = 0.68;
 
 export function makeMaterials() {
   const solid = new MeshStandardMaterial({
@@ -164,7 +164,7 @@ export function makeMaterials() {
   // Emissive surfaces bypass the scene's exposure, so they get their own trim or the
   // windows clip to flat yellow slabs.
   const glow = new MeshBasicMaterial({ vertexColors: true, toneMapped: false });
-  glow.color.setScalar(0.78);
+  glow.color.setScalar(0.56);
   const glowSoft = new MeshBasicMaterial({
     vertexColors: true, toneMapped: false, transparent: true, opacity: 0.5, depthWrite: false,
   });
