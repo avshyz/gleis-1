@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer';
+import { serve } from './serve.mjs';
+const srv = await serve(4201);
+const b = await puppeteer.launch({ headless: 'new', args: ['--use-gl=angle','--use-angle=metal','--ignore-gpu-blocklist','--mute-audio'] });
+const p = await b.newPage();
+p.on('pageerror', e => console.log('PAGEERROR:', e.message, '\n', (e.stack||'').split('\n').slice(0,6).join('\n')));
+p.on('console', m => console.log('[' + m.type() + ']', m.text()));
+p.on('requestfailed', r => console.log('REQFAIL', r.url(), r.failure()?.errorText));
+await p.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
+await p.goto('http://127.0.0.1:4201/', { waitUntil: 'networkidle0' });
+await new Promise(r => setTimeout(r, 4000));
+console.log('has __gleis:', await p.evaluate(() => !!window.__gleis));
+await b.close(); srv.close();
