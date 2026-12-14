@@ -3,7 +3,7 @@ import puppeteer from 'puppeteer';
 import path from 'node:path';
 import { serve } from './serve.mjs';
 
-const srv = await serve(4205, path.resolve('site'));
+const srv = await serve(4205, path.resolve('docs'));
 const b = await puppeteer.launch({ headless: 'new', args: ['--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist', '--mute-audio',
          '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
 

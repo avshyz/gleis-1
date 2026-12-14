@@ -2,7 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-const ROOT = path.resolve(process.env.SERVE_ROOT ?? 'site');
+const ROOT = path.resolve(process.env.SERVE_ROOT ?? 'docs');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 export function serve(port = 4173, root = ROOT) {
   const srv = http.createServer((req, res) => {

@@ -9,7 +9,7 @@ and they board.
 
 **Everything in the scene is generated in code.** No models, no textures, no image files, no
 fonts. Every building, tree, rail, wagon, hedge, person and puff of steam is built from
-primitives at load time by `site/src/*.js`. The only dependency is three.js itself, vendored
+primitives at load time by `docs/src/*.js`. The only dependency is three.js itself, vendored
 into `site/vendor/` so the page needs no build step.
 
 ## Running it
@@ -23,9 +23,9 @@ static folder.
 
 ## Deploying
 
-The site is the `site/` folder and nothing else. `.github/workflows/pages.yml` publishes it to
-GitHub Pages on every push to `main` — enable Pages for the repository with **Source: GitHub
-Actions** and it will deploy itself.
+The site is the `docs/` folder and nothing else — no build step, no Actions workflow. GitHub
+Pages is set to serve `main` / `docs`, so every push to `main` deploys it. The folder is named
+`docs/` only because that is the one subfolder branch-based Pages will serve.
 
 ## How it is put together
 

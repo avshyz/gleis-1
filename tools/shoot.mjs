@@ -24,7 +24,7 @@ const PLAN = [
   ['M03-arrive',  'S03', 6.9,  390, 844, 2],
 ];
 
-const srv = await serve(4199, path.resolve('site'));
+const srv = await serve(4199, path.resolve('docs'));
 const browser = await puppeteer.launch({
   headless: 'new',
   args: ['--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio'],
