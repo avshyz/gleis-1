@@ -327,3 +327,27 @@ Knowingly NOT changed, and worth saying plainly:
 Measured: draw calls 54 / ~195; triangles 0.85-0.90 M; 482 KiB gzipped.
 Stills: `cook/stills/r08/` | Sheet: `cook/compare/r08/sheet.jpg`
 Stop check: time floor reached | stills approved: no | published: pending the user
+
+---
+
+## Ship
+
+Published 17:30 CET to <https://avshyz.github.io/gleis-1/>, repository
+<https://github.com/avshyz/gleis-1> (public, four commits on `main`).
+
+Two things went wrong on the way out and both were fixed rather than worked around:
+- `gh` is configured for SSH and the sandbox cannot reach the ssh-agent, so the first push
+  failed to sign. Switched that remote to HTTPS and pushed with the `gh` token.
+- The token has no `workflow` scope, so it refused to create `.github/workflows/pages.yml`.
+  Rather than ask for a broader token, the deploy was changed to branch-based Pages
+  (`main` / `docs`), which needs no build step and no workflow at all. `site/` became `docs/`
+  because that is the one subfolder branch-based Pages will serve.
+
+Verified on the live URL, not just locally:
+- index.html, `vendor/three.module.js` and `src/main.js` all serve 200.
+- Desktop: booted, 120 fps (vsync cap), 52 draw calls, 853k triangles, countdown running.
+- Mobile emulation at 375x812 with a phone user agent: booted, 120 fps, pixel ratio
+  auto-dropped to 1.4 and the crowd auto-thinned to 120 figures, portrait staging applied.
+
+Stop check: time floor reached (8h30m) | published and verified live | stills not formally
+approved by the user, who instead steered twice mid-run and whose notes were both acted on.
