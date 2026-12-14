@@ -1,6 +1,6 @@
 // Track, Gleis 1, the Bahnhof, canopy, lamps, signals, water tower, footbridge.
 import { PAL, pick } from './palette.js';
-import { tint, faceJitter, gradeY, place, box, cyl, cone, sph, ico, gable, hip, merge } from './lowpoly.js';
+import { tint, faceJitter, gradeY, place, box, cyl, cone, sph, ico, lump, gable, hip, merge } from './lowpoly.js';
 import { makeRng, range, irange, chance } from './rng.js';
 import { WORLD, heightAt, CROSSING } from './terrain.js';
 
@@ -38,10 +38,12 @@ export function buildTrack() {
     const bg = tint(place(box(x1 - x0, 0.5, 4.6), 0, -0.2, z), PAL.gravel, 0.14, rng);
     faceJitter(bg, 0.12, rng);
     solid.push(bg);
-    for (let x = x0; x < x1; x += range(rng, 4.5, 11)) {
-      if (!chance(rng, 0.55)) continue;
-      const w2 = range(rng, 1.6, 4.0);
-      solid.push(tint(place(box(w2, 0.05, range(rng, 0.5, 1.0)), x, 0.045, z + (rng() < 0.5 ? -1 : 1) * range(rng, 1.7, 2.15), 0, range(rng, -0.1, 0.1)), 0x8794a6, 0.14, rng));
+    // Drifted snow on the ballast shoulder, built as a low wedge rather than a flat plate:
+    // a zero-thickness quad lying on the ground reads as a shadow with nothing above it.
+    for (let x = x0; x < x1; x += range(rng, 5, 12)) {
+      if (!chance(rng, 0.5)) continue;
+      const w2 = range(rng, 2.0, 4.5), sgn = rng() < 0.5 ? -1 : 1;
+      solid.push(tint(place(lump(range(rng, 0.5, 0.95), range(rng, 0.14, 0.26), 6, rng, 0.5), x, 0.02, z + sgn * range(rng, 1.8, 2.2), 0, rng() * 3, 0, w2 / 1.4, 1, 1), 0xb3c0d0, 0.12, rng));
     }
     // Sleepers sunk into the ballast with only their tops showing, spacing that wanders,
     // and a drift of snow over every third or fourth one.
@@ -50,8 +52,7 @@ export function buildTrack() {
       const jz = (rng() - 0.5) * 0.07;
       const show = range(rng, 0.085, 0.13);
       solid.push(tint(place(box(range(rng, 0.26, 0.31), 0.3, range(rng, 2.42, 2.56)), x, show - 0.15, z + jz, 0, range(rng, -0.012, 0.012)), PAL.sleeper, 0.2, rng));
-      if (chance(rng, 0.18))
-        solid.push(tint(place(box(0.3, 0.025, range(rng, 0.7, 1.6)), x, show - 0.008, z + jz + range(rng, -0.5, 0.5)), 0x8d9bad, 0.14, rng));
+
       x += range(rng, 0.62, 0.78);
     }
     railPair(solid, z, x0, x1, rng);
@@ -166,6 +167,9 @@ export function buildPlatform() {
   // Gleis number board on a post, and a clock
   solid.push(tint(place(cyl(0.08, 0.08, 3.1, 5), px1 - 16, W.platTop + 1.55, pz1 - 1.1), PAL.locoBlack, 0.1, rng));
   glow.push(tint(place(box(0.08, 0.72, 1.5), px1 - 16, W.platTop + 2.9, pz1 - 1.1), 0xe8eef7, 0.04, rng));
+  // a "1" on the board, so the platform number exists in the world and not only in the HTML
+  for (const [dy, dz, hh, ww] of [[0.0, 0.0, 0.46, 0.07], [0.17, -0.1, 0.16, 0.07], [-0.26, 0.0, 0.07, 0.3]])
+    solid.push(tint(place(box(0.05, hh, ww), px1 - 16.06, W.platTop + 2.9 + dy, pz1 - 1.1 + dz, 0, 0, dz ? 0.6 : 0), 0x1b2029, 0.05, rng));
   solid.push(tint(place(cyl(0.1, 0.1, 3.6, 5), -6, W.platTop + 1.8, pz1 - 1.1), PAL.locoBlack, 0.1, rng));
   for (const s of [-1, 1])
     glow.push(tint(place(cyl(0.62, 0.62, 0.1, 12), -6, W.platTop + 3.8, pz1 - 1.1 + s * 0.12, Math.PI / 2, 0, 0), 0xf2e8d2, 0.03, rng));
@@ -221,10 +225,18 @@ export function buildPlatform() {
     for (let x = px0 + 6; x < px1 - 10; x += 9.5) {
       const z = pz0 + 1.15;
       const y0 = W.platTop + 4.0;
+      const sagAt = (t) => Math.sin(t * Math.PI) * 0.85;
+      // the cord first, in short straight pieces following the catenary
+      for (let i = 0; i < 14; i++) {
+        const t0 = i / 14, t1 = (i + 1) / 14;
+        const ax = x + t0 * 9.5, ay = y0 - sagAt(t0);
+        const bx4 = x + t1 * 9.5, by4 = y0 - sagAt(t1);
+        const len = Math.hypot(bx4 - ax, by4 - ay);
+        solid.push(tint(place(box(len, 0.035, 0.035), (ax + bx4) / 2, (ay + by4) / 2, z, 0, 0, Math.atan2(by4 - ay, bx4 - ax)), 0x2a2620, 0.1, rng));
+      }
       for (let i = 1; i < 11; i++) {
         const t = i / 11;
-        const sag = Math.sin(t * Math.PI) * 0.85;
-        glow.push(tint(place(ico(range(rng, 0.075, 0.1), 0), x + t * 9.5, y0 - sag, z), BULB[(i + (x | 0)) % BULB.length], 0.07, rng));
+        glow.push(tint(place(ico(range(rng, 0.075, 0.1), 0), x + t * 9.5, y0 - sagAt(t) - 0.09, z), BULB[(i + (x | 0)) % BULB.length], 0.07, rng));
       }
     }
   }

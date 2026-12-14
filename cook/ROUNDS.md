@@ -242,3 +242,88 @@ Progress note sent: 15:02, sheet to the user.
 Stop check: bar no | floor no (6h of 8h) | stills approved no | final not started -> next round
 Next focus: the carriage windows blow out to flat yellow and hide the passengers behind them;
 the right third of the frame is still bare snow; the glazed canopy reads slightly milky.
+
+---
+
+## Round 07
+
+Time: 15:15 to 16:30 CET | total elapsed 7h30m
+Focus: the bugs a fresh zero-context critic found by measurement on round 05. Bugs before
+taste, which is the right order.
+
+Bugs fixed (each was real):
+- **No anti-aliasing at all.** The scene renders into a render target, so `WebGLRenderer`'s
+  own `antialias` flag did nothing. Every thin thing in the scene — rails, fence posts,
+  signal gantries, catenary masts — was disintegrating into dotted lines. The scene target
+  now takes `samples: 4`. Single biggest quality change of the whole run.
+- **The station clock read 12:36.** The hands were a vertical bar and a horizontal bar, which
+  is noon and quarter past. They are now computed from 07:36 and the dial has tick marks. A
+  clock in frame is the one detail a viewer will actually check against the caption.
+- **Shadows detached from their casters.** `shadow.normalBias` was 0.65, which peter-pans the
+  shadow away from the object; the critic correctly read the result as "soft blobs on clean
+  snow with nothing above them". Now 0.06 with a tighter depth bias.
+- **The grain pass was cancelling the tilt-shift.** Grain was being multiplied UP inside the
+  defocused field (`0.6 + coc * 0.9`), re-adding exactly the high frequency the blur had just
+  removed. The critic measured the sharpness ratio at 1.5:1 against 17:1 for the reference.
+  Grain now falls off with the circle of confusion, and the blur radius went 1.45 -> 2.6 with
+  an extra iteration.
+- **"Spider" props under the canopy.** Eight thin boxes radiating from each column head read
+  as ironwork from the side and as a dark dome with spines from directly above, which is
+  where this camera is. Replaced with a plain bracket plate.
+- **The stills contradicted their own beat**: the harness jumped the sequence without the
+  countdown having expired, so a boarding frame still showed seven days left. The debug jump
+  now flips the UI to its arrived state too.
+- The platform-side clock dial was blowing out into a white blob through the canopy glazing.
+
+Verified live, in a browser, end to end (not jumped states):
+waiting -> arriving (speed 11.6 m/s at t=9.0, braking) -> boarding (t=19.0, mood 1.00,
+board 0.44, body class "arrived", readout "Der Zug ist da.") at a steady 120 fps (vsync cap).
+
+Measured: draw calls 54 waiting / ~195 with the train in; triangles 0.85-0.90 M;
+page weight 482 KiB gzipped.
+
+Stills: `cook/stills/r07/` | Sheet: `cook/compare/r07/sheet.jpg`
+Committed: two commits on `main`, 40 files.
+
+Not checked: real phone hardware; audio by ear.
+
+Stop check: bar — colour and detail are much improved but not measured again this round |
+floor reached (7h30m of 8h) | stills approved: no | published: pending the user
+
+---
+
+## Round 08
+
+Time: 16:35 to 17:15 CET | total elapsed 8h15m — the time floor is reached.
+Focus: a second zero-context critic's bug list on round 06. Verified each claim against the
+r07 pixels with crops before changing anything; the big one was correct.
+
+- **The locomotive had no visible wheels, and the critic was right about why it mattered.**
+  Its frames were modelled 2.5 m wide — wider than the wheelsets — so they swallowed every
+  wheel, and the running board was a 3.0 m overhang on top of that. On a real engine the
+  frames sit INSIDE the wheels. Frames narrowed to 1.2 m, wheels moved out to the gauge line,
+  running board narrowed to 2.26 m and dropped to prototype height, and splashers added over
+  the driving wheels because 1.98 m wheels stand proud of a running board at that height.
+  Rods and crosshead moved outboard of the wheels so the motion reads.
+  Verified by crop: the connecting rod, crank pin and wheel rims are now legible.
+- Coach bogie frames (2.0 m) and underframe (2.8 m) had the same defect; narrowed, with
+  solebars added at the body edge.
+- Wheels moved from the matt landscape material to the engine's satin one — they were 2.3x
+  darker than the paint beside them and read as shadow rather than as wheels.
+- **Garland bulbs had no cord**, so they hung in mid-air. The catenary is now drawn in short
+  straight pieces and the bulbs hang from it.
+- Snow on the ballast shoulder was flat zero-thickness plates, which from above read as
+  shadows with no caster. Rebuilt as low wedges.
+- The Gleis board was a blank lit panel; it now carries a "1" in geometry, so the platform
+  number exists in the world and not only in the HTML overlay.
+
+Knowingly NOT changed, and worth saying plainly:
+- **The directional key light.** Two critics have now called the long shadows wrong for a
+  pre-dawn sky, and they are right about the physics. Removing it flattens every facet, and
+  flat shading is what makes a low-poly scene read. Kept deliberately, softened.
+- Faces and per-figure poses. The figures share one rig; variety comes from colour, girth,
+  props, hunch and phase offsets.
+
+Measured: draw calls 54 / ~195; triangles 0.85-0.90 M; 482 KiB gzipped.
+Stills: `cook/stills/r08/` | Sheet: `cook/compare/r08/sheet.jpg`
+Stop check: time floor reached | stills approved: no | published: pending the user

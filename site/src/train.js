@@ -21,7 +21,7 @@ export const LOCO = {
   gap: 0.9,
 };
 
-function wheel(rng, r, spokes, col = PAL.locoBlack, tyre = 0x9aa5b4) {
+function wheel(rng, r, spokes, col = 0x4e5460, tyre = 0xdce3ec) {
   // Wheels turn about Z, so the disc lies in the XY plane: cylinders get rotated about X.
   const RX = Math.PI / 2;
   const parts = [];
@@ -44,12 +44,24 @@ function locoBody(rng) {
   const frontX = L;        // body local space: 0 at the cab back, +X toward the front
   const bY = LOCO.axleY + 0.92;   // boiler centre
 
-  // frames and running board
-  s.push(tint(place(box(L + 0.6, 0.34, 2.5), L / 2, W.railTop + 0.52, 0), PAL.locoBlack, 0.07, rng));
-  s.push(tint(place(box(L + 0.9, 0.16, 3.0), L / 2, W.railTop + 1.08, 0), PAL.locoBlack, 0.06, rng));
+  // Frames sit INSIDE the wheels on a real engine. These were 2.5 m wide, which is wider
+  // than the wheelsets, so they hid every wheel and the loco read as a box on the snow.
+  s.push(tint(place(box(L + 0.6, 0.42, 1.2), L / 2, W.railTop + 0.6, 0), PAL.locoBlack, 0.07, rng));
+  s.push(tint(place(box(L + 0.9, 0.15, 2.26), L / 2, W.railTop + 0.95, 0), PAL.locoBlack, 0.06, rng));
   // cream lining stripe along the running board edge
   for (const sz of [-1, 1])
-    s.push(tint(place(box(L + 0.9, 0.07, 0.12), L / 2, W.railTop + 1.17, sz * 1.5), PAL.coachCream, 0.05, rng));
+    s.push(tint(place(box(L + 0.9, 0.07, 0.11), L / 2, W.railTop + 1.03, sz * 1.13), PAL.coachCream, 0.05, rng));
+  // Splashers over the driving wheels, because 1.98 m wheels stand proud of the running
+  // board and this is how the prototype covers them.
+  for (const dx of [L - 3.7, L - 5.9, L - 8.1]) {
+    for (const sz of [-1, 1]) {
+      const spl = cyl(0.78, 0.78, 0.34, 10);
+      spl.rotateX(Math.PI / 2);
+      const g = place(spl, dx, W.railTop + 0.95, sz * 0.94);
+      gl.push(tint(g, PAL.locoBody, 0.05, rng));
+      m.push(tint(place(box(1.55, 0.07, 0.36), dx, W.railTop + 1.68, sz * 0.94), PAL.brass, 0.05, rng));
+    }
+  }
 
   // boiler: tapered, three segments
   const boil = tint(place(cyl(0.86, 0.96, 6.4, 14), L * 0.56, bY, 0, 0, 0, Math.PI / 2), PAL.locoBody, 0.05, rng);
@@ -105,8 +117,8 @@ function locoBody(rng) {
 
   // cylinders and valve chests at the front
   for (const sz of [-1, 1]) {
-    sa.push(tint(place(cyl(0.47, 0.47, 1.9, 10), L - 2.6, W.railTop + 0.62, sz * 1.25, 0, 0, Math.PI / 2), PAL.locoBlack, 0.06, rng));
-    sa.push(tint(place(box(1.5, 0.5, 0.56), L - 2.6, W.railTop + 1.3, sz * 1.25), PAL.locoBlack, 0.07, rng));
+    sa.push(tint(place(cyl(0.47, 0.47, 1.9, 10), L - 2.0, W.railTop + 0.66, sz * 1.18, 0, 0, Math.PI / 2), PAL.locoBlack, 0.06, rng));
+    sa.push(tint(place(box(1.5, 0.5, 0.56), L - 2.0, W.railTop + 1.32, sz * 1.18), PAL.locoBlack, 0.07, rng));
     // slide bars back to the crosshead
     m.push(tint(place(box(2.3, 0.08, 0.1), L - 4.2, LOCO.axleY - 0.02, sz * 1.25), 0x9aa5b4, 0.05, rng));
   }
@@ -129,7 +141,7 @@ function locoBody(rng) {
 
   // nameplate on the splasher
   for (const sz of [-1, 1])
-    m.push(tint(place(box(2.0, 0.3, 0.07), L * 0.4, LOCO.axleY + 1.42, sz * 1.52), PAL.brass, 0.04, rng));
+    m.push(tint(place(box(1.9, 0.26, 0.07), L - 5.9, LOCO.axleY + 0.05, sz * 1.14), PAL.brass, 0.04, rng));
 
   return { solid: merge(s, 'loco'), satin: merge(sa, 'loco-satin'), gloss: merge(gl, 'loco-gloss'), glow: merge(g, 'loco-glow'), metal: merge(m, 'loco-metal'), lamps };
 }
@@ -137,7 +149,7 @@ function locoBody(rng) {
 function tenderBody(rng) {
   const s = [], g = [], m = [], gl = [], sa = [];
   const L = LOCO.tenderLen, hgt = 2.3;
-  s.push(tint(place(box(L, 0.3, 2.9), L / 2, W.railTop + 0.52, 0), PAL.locoBlack, 0.07, rng));
+  s.push(tint(place(box(L, 0.34, 1.3), L / 2, W.railTop + 0.62, 0), PAL.locoBlack, 0.07, rng));
   const b = tint(place(box(L - 0.4, hgt, 2.9), L / 2, W.railTop + 0.72 + hgt / 2, 0), PAL.locoBody, 0.05, rng);
   gradeY(b, W.railTop + 0.72, W.railTop + 0.72 + hgt, 0.8, 1.1);
   gl.push(b);
@@ -158,7 +170,9 @@ function coachBody(rng, idx) {
   const L = LOCO.coachLen, hgt = 2.75, bw = 2.9;
   const y0 = W.railTop + 0.95;
   // underframe
-  s.push(tint(place(box(L, 0.34, bw - 0.1), L / 2, y0 - 0.2, 0), PAL.locoBlack, 0.07, rng));
+  s.push(tint(place(box(L, 0.3, 1.5), L / 2, y0 - 0.12, 0), PAL.locoBlack, 0.07, rng));
+  for (const sz of [-1, 1])
+    s.push(tint(place(box(L, 0.16, 0.2), L / 2, y0 - 0.02, sz * (bw / 2 - 0.08)), PAL.locoBlack, 0.08, rng));
   // lower body: maroon
   const lower = tint(place(box(L, hgt * 0.58, bw), L / 2, y0 + hgt * 0.29, 0), PAL.coachBody, 0.045, rng);
   gradeY(lower, y0, y0 + hgt * 0.58, 0.8, 1.08);
@@ -292,9 +306,9 @@ export function buildTrain(mats, nCoaches = 3) {
   for (const dx of drvX) {
     for (const sz of [-1, 1]) {
       const wgeo = wheel(rng, LOCO.wheelR, 16);
-      const m = new Mesh(wgeo, mats.solid);
+      const m = new Mesh(wgeo, mats.satin);
       m.castShadow = true; m.receiveShadow = true;
-      m.position.set(dx, LOCO.axleY, sz * 0.78);
+      m.position.set(dx, LOCO.axleY, sz * 0.86);
       locoG.add(m);
       spinners.push({ mesh: m, r: LOCO.wheelR });
     }
@@ -302,9 +316,9 @@ export function buildTrain(mats, nCoaches = 3) {
   // leading bogie
   for (const dx of [LOCO.len - 1.4, LOCO.len - 0.1]) {
     for (const sz of [-1, 1]) {
-      const m = new Mesh(wheel(rng, LOCO.bogieR, 10), mats.solid);
+      const m = new Mesh(wheel(rng, LOCO.bogieR, 10), mats.satin);
       m.castShadow = true;
-      m.position.set(dx - 1.6, W.railTop + LOCO.bogieR, sz * 0.78);
+      m.position.set(dx - 1.6, W.railTop + LOCO.bogieR, sz * 0.86);
       locoG.add(m);
       spinners.push({ mesh: m, r: LOCO.bogieR });
     }
@@ -318,9 +332,9 @@ export function buildTrain(mats, nCoaches = 3) {
     ], 'rod');
     const m = new Mesh(rodGeo, mats.metal);
     m.castShadow = true;
-    m.position.set(0, LOCO.axleY, sz * 1.0);
+    m.position.set(0, LOCO.axleY, sz * 1.04);
     locoG.add(m);
-    rods.push({ mesh: m, baseZ: sz * 1.0, phase: sz > 0 ? 0 : Math.PI / 2 });
+    rods.push({ mesh: m, baseZ: sz * 1.04, phase: sz > 0 ? 0 : Math.PI / 2 });
   }
   // connecting rod + crosshead
   for (const sz of [-1, 1]) {
@@ -329,7 +343,7 @@ export function buildTrain(mats, nCoaches = 3) {
     ], 'conrod'), mats.metal);
     m.castShadow = true;
     locoG.add(m);
-    rods.push({ mesh: m, conrod: true, baseZ: sz * 1.25, phase: sz > 0 ? 0 : Math.PI / 2, pinX: drvX[1] });
+    rods.push({ mesh: m, conrod: true, baseZ: sz * 1.22, phase: sz > 0 ? 0 : Math.PI / 2, pinX: drvX[1] });
   }
   locoG.position.x = -LOCO.len;
   root.add(locoG);
@@ -340,9 +354,9 @@ export function buildTrain(mats, nCoaches = 3) {
   addPart(tenderG, tenderBody(rng), 0);
   for (const dx of [1.3, 3.7, 6.1]) {
     for (const sz of [-1, 1]) {
-      const m = new Mesh(wheel(rng, 0.62, 12), mats.solid);
+      const m = new Mesh(wheel(rng, 0.62, 12), mats.satin);
       m.castShadow = true;
-      m.position.set(dx, W.railTop + 0.62, sz * 0.78);
+      m.position.set(dx, W.railTop + 0.62, sz * 0.84);
       tenderG.add(m);
       spinners.push({ mesh: m, r: 0.62 });
     }
@@ -404,15 +418,18 @@ export function buildTrain(mats, nCoaches = 3) {
     for (const bx of [2.6, LOCO.coachLen - 2.6]) {
       for (const dx of [-1.1, 1.1]) {
         for (const sz of [-1, 1]) {
-          const m = new Mesh(wheel(rng, 0.52, 10), mats.solid);
+          const m = new Mesh(wheel(rng, 0.52, 10), mats.satin);
           m.castShadow = true;
-          m.position.set(bx + dx, W.railTop + 0.52, sz * 0.82);
+          m.position.set(bx + dx, W.railTop + 0.52, sz * 0.86);
           cg.add(m);
           spinners.push({ mesh: m, r: 0.52 });
         }
       }
       // bogie frame
-      const bf = new Mesh(merge([tint(place(box(3.4, 0.4, 2.0), bx, W.railTop + 0.78, 0), PAL.locoBlack, 0.08, rng)], 'bog'), mats.solid);
+      const bf = new Mesh(merge([
+        tint(place(box(3.4, 0.4, 1.1), bx, W.railTop + 0.82, 0), PAL.locoBlack, 0.08, rng),
+        tint(place(box(3.6, 0.14, 2.0), bx, W.railTop + 1.12, 0), PAL.locoBlack, 0.08, rng),
+      ], 'bog'), mats.satin);
       bf.castShadow = true; cg.add(bf);
     }
     cg.position.x = cursor;
